@@ -11,6 +11,7 @@ Welcome to the hover-jet wiki!
 * `sudo apt-get update`
 * `sudo apt-get install docker-ce`
 * `sudo usermod -aG docker your-user`
+* Log out completely and log back in
 2. **Pull docker image**
 3. **Pull git Repository**
 * Generate a local SSH key for your computer: https://help.github.com/articles/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent/
