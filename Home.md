@@ -20,5 +20,8 @@ Welcome to the hover-jet wiki!
 * Generate a local SSH key for your computer: https://help.github.com/articles/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent/
 * Add the public key to your Github account: https://github.com/settings/keys
 * `git clone git@github.com:build-week/hover-jet.git` 
-4. **Build**
-5. **Run**
+4. Start a container
+* On your host OS, run: `xhost +`
+* Run `docker run -ti -v /tmp/.X11-unix:/tmp/.X11-unix -e DISPLAY hoverjet/jet bash`
+5. **Build**
+6. **Run**
