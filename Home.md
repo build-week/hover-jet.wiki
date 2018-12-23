@@ -13,6 +13,9 @@ Welcome to the hover-jet wiki!
 * `sudo usermod -aG docker your-user`
 * Log out completely and log back in
 2. **Pull docker image**
+* Create a dockerhub account at hub.docker.com
+* On your local machine, run `docker login` and enter your dockerhub credentials
+* Run `docker pull hoverjet/jet`
 3. **Pull git Repository**
 * Generate a local SSH key for your computer: https://help.github.com/articles/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent/
 * Add the public key to your Github account: https://github.com/settings/keys
