@@ -27,7 +27,7 @@ sudo usermod -aG docker $USER
 * Add the public key to your Github account: https://github.com/settings/keys
 * `git clone git@github.com:build-week/hover-jet.git` 
 * `./hover-jet/infrastructure/scripts/environment_bootstrap.sh`
-* `source ~.bashrc`
+* `source ~/.bashrc`
 4. Start a container
 * `jet run`
 5. **Build**
