@@ -23,8 +23,9 @@ sudo usermod -aG docker $USER
 * Generate a local SSH key for your computer: https://help.github.com/articles/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent/
 * Add the public key to your Github account: https://github.com/settings/keys
 * `git clone git@github.com:build-week/hover-jet.git` 
+* `./hover-jet/infrastructure/scripts/environment_bootstrap.sh`
+* `source ~.bashrc`
 4. Start a container
-* On your host OS, run: `xhost +`
-* Run `docker run -ti -v /path/to/your/hover-jet/repo:/jet -v /tmp/.X11-unix:/tmp/.X11-unix -e DISPLAY hoverjet/jet bash`
+* `jet run`
 5. **Build**
 6. **Run**
