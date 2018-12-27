@@ -29,6 +29,7 @@ sudo usermod -aG docker $USER
 * `./hover-jet/infrastructure/scripts/environment_bootstrap.sh`
 * `source ~/.bashrc`
 5. Start a container
+* `cd hover-jet`
 * `jet run`
 6. **Build**
 7. **Run**
