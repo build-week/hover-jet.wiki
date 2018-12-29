@@ -32,4 +32,5 @@ sudo usermod -aG docker $USER
 * `cd hover-jet`
 * `jet run`
 6. **Build**
+* `jet build`
 7. **Run**
