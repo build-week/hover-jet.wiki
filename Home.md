@@ -32,3 +32,6 @@ sudo usermod -aG docker $USER
 * `jet build`
 6. **Run**
 * `jet run`
+
+### Creating and playing back logs
+[Log Usage Instructions](https://github.com/build-week/hover-jet/wiki/Logs)
