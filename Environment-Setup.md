@@ -16,16 +16,14 @@ sudo apt-get install docker-ce -y
 sudo usermod -aG docker $USER
 ```
 2. **Log out completely and log back in, to get the `usermod` changes to take effect**
-3. **Pull docker image**
-* Create a dockerhub account at hub.docker.com
-* On your local machine, run `docker login` and enter your dockerhub credentials
-* Run `docker pull hoverjet/jet`
-4. **Pull git Repository**
+3. **Pull git Repository**
 * Generate a local SSH key for your computer: https://help.github.com/articles/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent/
 * Add the public key to your Github account: https://github.com/settings/keys
 * `git clone git@github.com:build-week/hover-jet.git` 
 * `./hover-jet/infrastructure/scripts/environment_bootstrap.sh`
 * `source ~/.bashrc`
+4. **Pull docker image**
+* Run `jet image --pull`
 5. **Build**
 * `jet build`
 6. **Run**
