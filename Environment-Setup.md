@@ -23,7 +23,7 @@ sudo usermod -aG docker $USER
 * `./hover-jet/infrastructure/scripts/environment_bootstrap.sh`
 * `source ~/.bashrc`
 4. **Pull docker image**
-* Run `jet image --pull`
+* `jet image --pull`
 5. **Build**
 * `jet build`
 6. **Run**
