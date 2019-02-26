@@ -5,4 +5,5 @@ Welcome to the hover-jet wiki!
 
 ### Creating and playing back logs
 [Creating Logs](https://github.com/build-week/hover-jet/wiki/Logging)
+
 [Log Playback](https://github.com/build-week/hover-jet/wiki/Playing-Back-Logs)
