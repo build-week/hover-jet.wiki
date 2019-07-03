@@ -5,7 +5,7 @@ Welcome to the hover-jet wiki!
 
 ### Build system specifics
 [Building using a shell inside the Docker container](https://github.com/build-week/hover-jet/wiki/Building-using-a-shell-inside-the-Docker-container)<br>
-[Using our Build System](Using our Build System)
+[Using our Build System](https://github.com/build-week/hover-jet/wiki/Using-our-Build-System)
 
 ### Running a Simple, Local Infrastructure Demo
 [Quickstart Instructions](https://github.com/build-week/hover-jet/wiki/Quickstart)
