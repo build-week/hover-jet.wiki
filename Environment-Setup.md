@@ -1,4 +1,4 @@
-# How to pull
+## How to pull
 
 ### Pulling the first time
 
@@ -25,7 +25,7 @@ git pull --rebase origin master
 ```
 
 
-# How to bootstrap your shell environment
+## How to bootstrap your shell environment
 
 ### Using the repository's bootstrap script
 
@@ -34,7 +34,7 @@ git pull --rebase origin master
 ./infrastructure/scripts/environment_bootstrap.sh
 ```
 
-# How to get the Docker image
+## How to get the Docker image
 
 ### Installing Docker Community Edition
 
@@ -68,7 +68,7 @@ jet image --pull
 ```
 
 
-# How to Build
+## How to Build
 
 All compiling and running should be done *inside the Docker container*. There should be no exception to this.
 It's typically that managing git and editing files is done outside of the Docker container, on the host machine
