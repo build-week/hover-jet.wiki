@@ -1,6 +1,6 @@
 ## How to pull
 
-### Pulling the first time
+#### Pulling the first time
 
 This step assumes that you don't have a Git Hub account, but feel free to
 [generate an SSH key](https://help.github.com/articles/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent) and
@@ -17,7 +17,7 @@ git submodule init third_party/experiments/
 git submodule update third_party/experiments/
 ```
 
-### Pulling in new changes from upstream
+#### Pulling in new changes from upstream
 
 ```shell
 # Rebase any local changes onto upstream's master branch
@@ -27,7 +27,7 @@ git pull --rebase origin master
 
 ## How to bootstrap your shell environment
 
-### Using the repository's bootstrap script
+#### Using the repository's bootstrap script
 
 ```shell
 # Run the bootstrap script to modify the "$PATH" this shell and all new shells
@@ -36,7 +36,7 @@ git pull --rebase origin master
 
 ## How to get the Docker image
 
-### Installing Docker Community Edition
+#### Installing Docker Community Edition
 
 ```shell
 # Install prerequisites to add the Docker CE PPA
@@ -58,7 +58,7 @@ sudo apt-get install docker-ce
 sudo usermod -aG docker "$USER"
 ```
 
-### Pulling the latest jet Docker image
+#### Pulling the latest jet Docker image
 
 You will need to log out and back in for the `docker` group to be added before you can pull the image.
 
@@ -73,7 +73,7 @@ jet image --pull
 All compiling and running should be done *inside the Docker container*. There should be no exception to this.
 It's typically that managing git and editing files is done outside of the Docker container, on the host machine
 
-### How to build *nominally*
+#### How to build *nominally*
 
 ```shell
 # Build the entire project
