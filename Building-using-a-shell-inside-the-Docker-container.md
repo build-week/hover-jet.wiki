@@ -18,5 +18,5 @@ cd hover-jet
 mkdir -p bin
 cd bin
 cmake ..
-make -j7  # Where the 7 is the number of cores to use when building
+make -j "$(expr $(nproc) - 1)"  # This will build with one less than the total number of cores
 ```
