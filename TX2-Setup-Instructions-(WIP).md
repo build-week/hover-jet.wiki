@@ -1,0 +1,111 @@
+# Flashing Linux
+Install 
+
+* [Nvidia SDK Manager](https://developer.nvidia.com/nvidia-sdk-manager)
+
+SDK Manager should install an `nvidia/nvidia_sdk/` directory in `${HOME}`. 
+
+## Flashing Jetson TX2 Development Board
+Follow the directions detailed [here](https://docs.nvidia.com/sdk-manager/install-with-sdkm-jetson/index.html), targeting a TX2 target and JetPack 4.3. After this, there should be a directory `nvidia/nvidia_sdk/JetPack_4.3_Linux_P3310`.
+
+At the end of the instructions, the board will be flashed with the OS.
+
+### Changing TX2 Dev Board Device Tree Files
+
+Decompile the Device Tree Binary (DTB) file used for the spacely carrier.  Commands should be run from `~/nvidia/nvidia_sdk/JetPack_4.2.2_Linux_GA_P3489/Linux_for_Tegra`
+
+`dtc -I dtb -O dts /kernel/dtb/tegra186-quill-p3310-1000-a00-00-base.dtb -o kernel/dtb/kernel/dtb/tegra186-quill-p3310-1000-a00-00-base.dts` 
+
+Edit `kernel/dtb/kernel/dtb/tegra186-quill-p3310-1000-a00-00-base.dts` as desired.
+
+Back up the existing Device Tree Binary file.
+
+`mv kernel/dtb/kernel/dtb/tegra186-quill-p3310-1000-a00-00-base.dtb kernel/dtb/kernel/dtb/tegra186-quill-p3310-1000-a00-00-base.dtb.bak`
+
+Recompile the DTB.
+
+`dtc -I dts -O dtb kernel/dtb/kernel/dtb/tegra186-quill-p3310-1000-a00-00-base.dts -o kernel/dtb/kernel/dtb/tegra186-quill-p3310-1000-a00-00-base.dtb` 
+
+Flash the DTB.
+
+`sudo ./flash.sh -r -k kernel-dtb -d kernel/dtb/kernel/dtb/tegra186-quill-p3310-1000-a00-00-base.dtb jetson-tx2 mmcblk0p1` 
+
+## Flashing TX2i in Spacely Carrier
+Download
+
+* [TX2i CTI L4T BSP for JetPack 4.2.2](http://www.connecttech.com/ftp/Drivers/CTI-L4T-TX2-32.2.1-V004.tgz)
+
+Follow the directions detailed from CTI [here](http://connecttech.com/resource-center/kdb373/) for the TX2i with JetPack 4.2.1 and above.
+
+After running the `sudo ./install.sh` in the `CTI-L4T` directory, the kernel and other related files will be inserted into the JetPack folder.
+
+Flashing the device can be done by running 
+
+`cti-flash.sh` 
+
+or 
+
+`./flash.sh cti/tx2i/spacely-base.conf mmcblk0p1`
+
+Once finished, press the reset button and the device will boot with the new OS.
+
+### Changing Spacely TX2i Device Tree Files
+Decompile the Device Tree Binary (DTB) file used for the spacely carrier.  Commands should be run from `~/nvidia/nvidia_sdk/JetPack_4.2.2_Linux_GA_P3489/Linux_for_Tegra`
+
+`dtc -I dtb -O dts kernel/dtb/tegra186-tx2i-cti-ASG006-base.dtb -o kernel/dtb/tegra186-tx2i-cti-ASG006-base.dts` 
+
+Edit `kernel/dtb/tegra186-tx2i-cti-ASG006-base.dts` as desired.
+
+Back up the existing Device Tree Binary file.
+
+`mv kernel/dtb/tegra186-tx2i-cti-ASG006-base.dtb kernel/dtb/tegra186-tx2i-cti-ASG006-base.dtb.bak`
+
+Recompile the DTB.
+
+`dtc -I dts -O dtb kernel/dtb/tegra186-tx2i-cti-ASG006-base.dts -o kernel/dtb/tegra186-tx2i-cti-ASG006-base.dtb` 
+
+Flash the DTB.
+
+`sudo ./flash.sh -r -k kernel-dtb -d kernel/dtb/tegra186-tx2i-cti-ASG006-base.dtb jetson-tx2 mmcblk0p1`
+
+ 
+# Flashing SPE Firmware
+**Requirements**
+
+Download
+
+* [Sensor Processing Engine Developer Guide](https://developer.nvidia.com/embedded/dlc/NVIDIA_Jetson_Sensor_Processing_Engine_DevGuide)
+
+* [Sensor Processing Engine Software Source](https://developer.nvidia.com/embedded/dlc/l4t_rt_aux_cpu_src)
+
+**Installing**
+
+`tar -xvjf l4t_rt_aux_cpu_src.tbz2`
+
+`cd l4t-rt`
+
+Make modifications to `l4t-rt/main.c` as necessary.  To change the application that is activated on compilation, edit `l4t-rt/rt-aux-cpu-demo/soc/t18x/target_specific.mk`
+
+## I2C Application
+The SPE Software Development Guide mentions some modifications necessary to get the I2C demo working. These modifications can be done in the .dts file that is decompiled from the system DTB file.  
+
+Follow the directions for decompiling the DTB files above, and delete the section for 
+
+```
+i2c@c240000 {
+    ...
+};
+```
+
+Additionally, search for `bus@1` and delete that entry.
+
+```
+bus@2 {
+    ...
+};
+```
+
+Recompile the DTB and continue the instructions.
+
+
+
