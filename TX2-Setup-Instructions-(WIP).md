@@ -147,6 +147,7 @@ Use to access all official nvidia documentation. Relevant:
 * Jetson TX2 Developer Kit User Guide
 * Jetson TX2 Developer Kit Carrier Board Specification 
 * Jetson TX2 Series Module Data Sheet 
+* Tegra X2 (Parker Series SoC) Technical Reference Manual 
 * Jetson TX2 Series Pin and Function Names Guide Application Note 
 
 [Tegra Linux Driver Package Development Guide](http://www.tsuremote.net/Karekinada/jetson/nvl4t_docs/nvl4t_docs/Tegra%20Linux%20Driver%20Package%20Development%20Guide/baggage/Tegra_Linux_Driver_Package_Development_Guide.pdf)
