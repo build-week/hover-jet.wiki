@@ -107,5 +107,49 @@ bus@2 {
 
 Recompile the DTB and continue the instructions.
 
+## Devicetree IVC Application
+
+The SPE Software Development Guide mentions adding an entry for `aon_echo` to `tegra186-aon.dtsi`.  This is an issue on the TX2i in the Spacely carrier as `.dtsi` files are _include_ files for `.dts` files, which CTI does not provide.  As referenced above, CTI only provides the DTB files. Fortunately, we can just decompile the DTB file and add the required entry with some minor modifications.
+
+After decompiling the DTB file, search for the `aon@c160000` entry.  Below this entry, there is an `aondbg` entry.  Add the following:
+
+```
+aon@c160000 {
+    ...
+};
+
+aondbg {
+    ...
+};
+
+aon_echo {
+    compatible = "nvidia,tegra186-aon-ivc-echo";
+    mboxes = <0x2e 0x0>;
+    status = "okay";
+};
+```
+
+This has not been fully tested, but adding this change results in the required entry in `/sys/devices/aon_echo` to appear when the device boots, which is referenced here
 
 
+# Relevant Links
+
+[Install SDK Manager](https://docs.nvidia.com/sdk-manager/install-with-sdkm-jetson/index.html)
+
+[Jetson Developer Kit User Guide](https://developer.download.nvidia.com/embedded/L4T/r27_Release_v1.0/Docs/Jetson_X2_Developer_Kit_User_Guide.pdf)
+
+[Jetson TX1 TX2 Development Board Specification](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/390/JetsonTX1_5F00_TX2_5F00_Developer_5F00_Kit_5F00_Carrier_5F00_Board_5F00_Specification1.pdf)
+
+[Jetson Download Center](https://developer.nvidia.com/embedded/downloads)
+
+[Tegra Linux Driver Package Development Guide](http://www.tsuremote.net/Karekinada/jetson/nvl4t_docs/nvl4t_docs/Tegra%20Linux%20Driver%20Package%20Development%20Guide/baggage/Tegra_Linux_Driver_Package_Development_Guide.pdf)
+
+[Building Jetson Containers for CTI Devices](https://codepyre.com/2019/08/building-for-cti-devices/)
+
+[Tegra Boot Flow](https://http.download.nvidia.com/tegra-public-appnotes/tegra-boot-flow.html)
+
+**Forum Links**
+
+[Debugging SPE FW Demo](https://devtalk.nvidia.com/default/topic/1061995/jetson-tx2/how-could-i-debug-or-run-spe-fw-demo-/)
+
+[SPE FW to Linux Communication](https://devtalk.nvidia.com/default/topic/1062294/jetson-tx2/how-to-integrated-work-spe-fw-and-cuda-/1)
