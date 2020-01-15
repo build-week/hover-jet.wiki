@@ -16,21 +16,21 @@ At the end of the instructions, the board will be flashed with the OS.
 
 Decompile the Device Tree Binary (DTB) file used for the spacely carrier.  Commands should be run from `~/nvidia/nvidia_sdk/JetPack_4.2.2_Linux_GA_P3489/Linux_for_Tegra`
 
-`dtc -I dtb -O dts /kernel/dtb/tegra186-quill-p3310-1000-a00-00-base.dtb -o kernel/dtb/kernel/dtb/tegra186-quill-p3310-1000-a00-00-base.dts` 
+`dtc -I dtb -O dts kernel/dtb/tegra186-quill-p3310-1000-a00-00-base.dtb -o kernel/dtb/tegra186-quill-p3310-1000-a00-00-base.dts` 
 
-Edit `kernel/dtb/kernel/dtb/tegra186-quill-p3310-1000-a00-00-base.dts` as desired.
+Edit `kernel/dtb/tegra186-quill-p3310-1000-a00-00-base.dts` as desired.
 
 Back up the existing Device Tree Binary file.
 
-`mv kernel/dtb/kernel/dtb/tegra186-quill-p3310-1000-a00-00-base.dtb kernel/dtb/kernel/dtb/tegra186-quill-p3310-1000-a00-00-base.dtb.bak`
+`mv kernel/dtb/tegra186-quill-p3310-1000-a00-00-base.dtb kernel/dtb/tegra186-quill-p3310-1000-a00-00-base.dtb.bak`
 
 Recompile the DTB.
 
-`dtc -I dts -O dtb kernel/dtb/kernel/dtb/tegra186-quill-p3310-1000-a00-00-base.dts -o kernel/dtb/kernel/dtb/tegra186-quill-p3310-1000-a00-00-base.dtb` 
+`dtc -I dts -O dtb kernel/dtb/tegra186-quill-p3310-1000-a00-00-base.dts -o kernel/dtb/tegra186-quill-p3310-1000-a00-00-base.dtb` 
 
 Flash the DTB.
 
-`sudo ./flash.sh -r -k kernel-dtb -d kernel/dtb/kernel/dtb/tegra186-quill-p3310-1000-a00-00-base.dtb jetson-tx2 mmcblk0p1` 
+`sudo ./flash.sh -r -k kernel-dtb -d kernel/dtb/tegra186-quill-p3310-1000-a00-00-base.dtb jetson-tx2 mmcblk0p1` 
 
 ## Flashing TX2i in Spacely Carrier
 Download
