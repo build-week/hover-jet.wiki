@@ -131,7 +131,7 @@ aon_echo {
 };
 ```
 
-This has not been fully tested, but adding this change results in the required entry in `/sys/devices/aon_echo` to appear when the device boots, which is referenced here
+This has not been fully tested, but adding this change results in the required entry in `/sys/devices/aon_echo` to appear when the device boots, which is referenced [here](https://devtalk.nvidia.com/default/topic/1062294/jetson-tx2/how-to-integrated-work-spe-fw-and-cuda-/1)
 
 
 # Relevant Links
