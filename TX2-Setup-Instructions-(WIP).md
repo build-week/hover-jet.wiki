@@ -1,3 +1,5 @@
+The TX2 and TX2i are being evaluated as the next generation platform for the jet.  The following is a dump of how to get started.
+
 # Flashing Linux
 Install 
 
