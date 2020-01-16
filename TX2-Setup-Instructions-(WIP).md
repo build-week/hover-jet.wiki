@@ -131,6 +131,8 @@ aon_echo {
 };
 ```
 
+Note that the value of `mboxes = <0x2e 0x0>` (used for Spacely carrier) must be changed to `mboxes = <0x40 0x0>` for the Jetson development board.
+
 This has not been fully tested, but adding this change results in the required entry in `/sys/devices/aon_echo` to appear when the device boots, which is referenced [here](https://devtalk.nvidia.com/default/topic/1062294/jetson-tx2/how-to-integrated-work-spe-fw-and-cuda-/1).
 
 # Placing Device in Flashing Mode
