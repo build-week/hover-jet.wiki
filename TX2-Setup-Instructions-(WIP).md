@@ -133,6 +133,15 @@ aon_echo {
 
 This has not been fully tested, but adding this change results in the required entry in `/sys/devices/aon_echo` to appear when the device boots, which is referenced [here](https://devtalk.nvidia.com/default/topic/1062294/jetson-tx2/how-to-integrated-work-spe-fw-and-cuda-/1).
 
+# Placing Device in Flashing Mode
+
+These steps must be executed any time `flash.sh` is executed.
+
+1) Plug the Jetson board into the host computer using the micro USB plug on the board.
+2) If the device is powered off, press the power button.
+3) Press and hold the recovery button (REC on the Jetson dev board).
+4) Press and release the reset button
+5) Release the recovery button.
 
 # Relevant Links
 
