@@ -145,6 +145,10 @@ These steps must be executed any time `flash.sh` is executed.
 4) Press and release the reset button
 5) Release the recovery button.
 
+# Debugging SPE Firmware
+
+UARTG in the SPE acts as a debug port for printing messages.  This UART is brought out to connector J10, but this is hard to access.  Directly to the right of the J10 silkscreen there are three resistors vertically oriented. They are R85, R87, and R91 (left to right).  R85 (leftmost) is a 0-ohm resistor on the TX of the debug UART, and R87 (middle) is a 0-ohm on the rx of the debug UART. 
+
 # Relevant Links
 
 [Install SDK Manager](https://docs.nvidia.com/sdk-manager/install-with-sdkm-jetson/index.html)
