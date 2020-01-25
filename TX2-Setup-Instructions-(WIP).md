@@ -151,6 +151,8 @@ These steps must be executed any time `flash.sh` is executed.
 
 `UARTG` in the SPE acts as a debug port for printing messages.  This UART is brought out to connector `J10`, but this is hard to access.  Directly to the right of the `J10` silkscreen there are three resistors vertically oriented. They are `R85`, `R87`, and `R91` (left to right).  `R85` (leftmost) is a 0-ohm resistor on the TX of the debug UART, and `R87` (middle) is a 0-ohm on the RX of the debug UART. 
 
+As of this writing, it is unclear if `UARTG` actually works to print debug messages, as they have not been seen on the 0-ohm resistor for transmission from the SPE.
+
 ## Spacely Carrier Board
 
 This has not been investigated yet.
