@@ -14,6 +14,8 @@ At the end of the instructions, the board will be flashed with the OS.
 
 ### Changing TX2 Dev Board Device Tree Files
 
+#### Kernel DTB Files
+
 Decompile the Device Tree Binary (DTB) file used for the spacely carrier.  Commands should be run from `~/nvidia/nvidia_sdk/JetPack_4.2.2_Linux_GA_P3489/Linux_for_Tegra`
 
 `dtc -I dtb -O dts kernel/dtb/tegra186-quill-p3310-1000-a00-00-base.dtb -o kernel/dtb/tegra186-quill-p3310-1000-a00-00-base.dts` 
@@ -31,6 +33,16 @@ Recompile the DTB.
 Flash the DTB.
 
 `sudo ./flash.sh -r -k kernel-dtb -d kernel/dtb/tegra186-quill-p3310-1000-a00-00-base.dtb jetson-tx2 mmcblk0p1` 
+
+#### Bootloader DTB Files
+
+This process is the same as for kernel DTB files, but the DTB file referenced is different, as is the flashing command.  
+
+Backup `kernel/dtb/tegra186-quill-p3310-1000-c03-00-base.dtb` and then decompile, edit, and recompile.
+
+Flash with 
+
+`sudo ./flash.sh -r -k bootloader-dtb jetson-tx2 mmcblk0p1`
 
 ## Flashing TX2i in Spacely Carrier
 Download
@@ -91,7 +103,7 @@ Make modifications to `l4t-rt/main.c` as necessary.  To change the application t
 ## I2C Application
 The SPE Software Development Guide mentions some modifications necessary to get the I2C demo working. These modifications can be done in the .dts file that is decompiled from the system DTB file.  
 
-Follow the directions for decompiling the DTB files above, and delete the section for 
+Follow the directions for decompiling the kernel DTB files above, and delete the section for 
 
 ```
 i2c@c240000 {
@@ -102,12 +114,14 @@ i2c@c240000 {
 Additionally, search for `bus@1` and delete that entry.
 
 ```
-bus@2 {
+bus@1 {
     ...
 };
 ```
 
-Recompile the DTB and continue the instructions.
+Recompile the kernel DTB and continue the instructions.
+
+Additionally, the bootloader has its own version of the DTB that will try to take control of the I2C bus.  Edit the bootloader DTB as detailed above and make the same modifications.
 
 ## Devicetree IVC Application
 
