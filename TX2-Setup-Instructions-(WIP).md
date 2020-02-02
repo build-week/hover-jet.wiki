@@ -82,7 +82,37 @@ Flash the DTB.
 
 `sudo ./flash.sh -r -k kernel-dtb -d kernel/dtb/tegra186-tx2i-cti-ASG006-base.dtb jetson-tx2 mmcblk0p1`
 
- 
+### Enabling Spacely Carrier SPI Bus
+
+First edit the DTB file to enable the `spidev` kernel driver for SPI1. Add the following entry for `spi@0` to `spi@3240000`:
+
+```
+	spi@3240000 {
+                ...
+ 		spi@0 {
+		    compatible = "spidev";
+		    reg = <0x0>;
+		    spi-max-frequency = <0x1312D00>;
+		    nvidia,enable-hw-based-cs;
+		    nvidia,cs-setup-clk-count = <0x1e>;
+		    nvidia,cs-hold-clk-count = <0x1e>;
+		    nvidia,rx-clk-tap-delay = <0x1f>;
+		    nvidia,tx-clk-tap-delau = <0x0>;
+  		};
+	};
+```
+
+Edit the pinmux file `bootloader/t186ref/BCT/tegra186-mb1-bct-pinmux-quill-p3489-1000-a00.cfg` to replace the entries for `gpio_cam4_pn3` through `gpio_cam7_pn6`.
+
+```
+ pinmux.0x02430038 = 0x00000401; # gpio_cam4_pn3: spi4, tristate-disable, input-disable
+ pinmux.0x02430040 = 0x00000455; # gpio_cam5_pn4: spi4, pull-down, tristate-enable, input-enable
+ pinmux.0x02430048 = 0x00000401; # gpio_cam6_pn5: spi4, tristate-disable, input-disable
+ pinmux.0x02430050 = 0x00000409; # gpio_cam7_pn6: spi4, pull-up, tristate-disable, input-disable
+```
+
+The SPI bus will now be available at `/dev/spidev3.0`.
+
 # Flashing SPE Firmware
 **Requirements**
 
